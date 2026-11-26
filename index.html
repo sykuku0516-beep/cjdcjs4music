@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인천 음악 국가유산 조사</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#21468f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="음악국가유산">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 초등 4학년이 혼자 따라가는 차분하고 다정한 조사 공책
+   IDEA: 바닷가 도시 인천의 '조사 공책' — 정간보 칸처럼 한 칸씩 채워 가는 단계
+   PICTURE: 오색 깃발을 단 배와 장구가 떠 있는 인천 앞바다
+   COLOUR and TYPE: 쪽빛(바다) 주색, 황토 보조, 다홍 강조 / Jua 제목 + Noto Sans KR 본문
+   LAYOUT: 상단 단계 막대 → 단계별 한 화면, 마지막은 A4 보고서 */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF6,#121722);--card:light-dark(#ffffff,#1b2232);--ink:light-dark(#1d2433,#eef1f6);
+--sub:light-dark(#5b6476,#a9b2c3);--line:light-dark(#e4e1d8,#2c3548);
+--sea:light-dark(#21468f,#7fa3ea);--seaS:light-dark(#e8eefb,#1e2a45);
+--ochre:light-dark(#c98f2b,#e2b45e);--ochreS:light-dark(#fbf1dd,#33291a);
+--red:light-dark(#cf3f2b,#ff7a66);--ok:light-dark(#2f7d4f,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--sea);color:#fff}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 0}
+header.top p{margin:10px 0 18px;opacity:.92;max-width:34em}
+.hero svg{display:block;width:100%;height:auto}
+.steps{display:flex;gap:6px;flex-wrap:nowrap;padding:14px 0 0;width:100%}
+.steps button{flex:1 1 0;border:0;border-radius:12px 12px 0 0;padding:14px 20px;min-height:58px;font:500 15px "Noto Sans KR";cursor:pointer;background:rgba(255,255,255,.14);color:#fff;text-align:center}
+.steps{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;padding:12px 16px!important}
+.steps button b{font-family:Jua;font-weight:400;font-size:19px;margin:0 0 3px}
+.steps button{height:auto!important;min-height:72px!important;padding:12px 10px!important}
+.steps button span{display:block;max-width:100%;white-space:normal;word-break:keep-all;overflow:visible;font-size:15px;line-height:1.35}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button{border-radius:12px!important}.steps{padding-bottom:10px!important}.steps button[aria-current=step]{border-radius:12px!important}}
+.steps button[aria-current=step]{background:var(--bg);color:var(--ink)}
+.steps button.done::after{content:" ✓";color:var(--ochre)}
+main{padding:28px 0 60px}
+section.step{display:none}section.step.on{display:block}
+.lead{color:var(--sub);margin:8px 0 22px;max-width:44em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.box.tip{background:var(--ochreS);border-color:transparent}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kind{border-radius:14px;padding:16px;background:var(--seaS)}
+.kind h3{color:var(--sea)}.kind p{margin:6px 0 0;font-size:15px}
+.big{font-size:18px;font-weight:500}
+mark{background:var(--ochreS);color:inherit;padding:0 4px;border-radius:4px}
+.sort{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);flex:1 1 220px}
+.item .nm{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:15px "Noto Sans KR";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.wrong{border-color:var(--red);color:var(--red)}
+.fb{font-size:14px;margin-top:6px;min-height:1.4em}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+label.q small{font-weight:400;color:var(--sub)}
+textarea,input[type=text]{width:100%;font:16px/1.6 "Noto Sans KR";color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.starter{font-size:14px;color:var(--sub);margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.hc.pick{border:2.5px solid var(--sea);box-shadow:0 6px 18px rgba(33,70,143,.15)}
+.tag{display:inline-block;font-size:13px;border-radius:6px;padding:1px 8px;margin-right:4px}
+.tag.n{background:var(--red);color:#fff}.tag.c{background:var(--ochreS);color:var(--ink)}.tag.g{background:var(--seaS);color:var(--sea)}
+.hc p{margin:0;font-size:15px}
+.hc .more{display:none;font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+.hc.open .more{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn{border:0;border-radius:12px;padding:10px 18px;min-height:44px;font:700 15px "Noto Sans KR";cursor:pointer;background:var(--seaS);color:var(--sea)}
+.btn.main{background:var(--sea);color:#fff}
+.btn.warm{background:var(--ochre);color:#1d2433}
+.nav{display:flex;gap:10px;margin-top:26px}.nav>span:empty{display:none}
+.nav .btn{flex:1 1 0;min-height:56px;font-size:17px;text-align:center;justify-content:center}
+.notice{font-size:14px;color:var(--sub)}
+.picked{background:var(--seaS);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.links{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.links h3{font-size:17px;margin-bottom:8px}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.lk a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 14px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);color:var(--sea);text-decoration:none;font-weight:700}
+.lk a small{color:var(--sub);font-weight:400;font-size:13px}
+.lk a:hover,.lk a:focus-visible{border-color:var(--sea)}
+.paper{background:#fff;color:#1d2433;max-width:800px;margin:0 auto;padding:clamp(20px,5vw,48px);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.paper h1{font-size:30px;text-align:center;color:#21468f}
+.paper .who{display:flex;justify-content:flex-end;gap:16px;margin:12px 0 18px;font-size:15px;flex-wrap:wrap}
+.paper table{width:100%;border-collapse:collapse;font-size:15px}
+.paper th{width:9em;background:#e8eefb;text-align:left;vertical-align:top;padding:10px;border:1px solid #c9cfdc;font-weight:700}
+.paper td{padding:10px;border:1px solid #c9cfdc;white-space:pre-wrap;vertical-align:top}
+.paper td.blank{height:64px}
+.paper .src{font-size:13px;color:#5b6476;margin-top:12px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}.dlg>div{background:var(--card);border-radius:16px;padding:22px;max-width:380px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:760px){header.top .wrap{grid-template-columns:1fr}.hero{max-width:420px}.grid3{grid-template-columns:1fr}}
+@media(max-width:600px){.paper th{width:6.5em}.steps button{padding:10px 8px;font-size:13px;text-align:center}.steps button b{display:block;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes bob{50%{transform:translateY(-4px)}}.boat{animation:bob 3.5s ease-in-out infinite}
+@media print{body{background:#fff}header.top,.nav,.noprint,section.step:not(#s4){display:none!important}#s4{display:block!important}.paper{box-shadow:none;max-width:none;padding:0}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>우리 지역의<br>음악 국가유산 조사하기</h1>
+   <p>인천에서 오래전부터 이어져 온 노래와 소리를 찾아보고, 알게 된 점을 조사 보고서로 정리해 봅시다. <br>초등 4학년 음악 · 지역: 인천광역시</p>
+  </div>
+  <div class="hero" aria-hidden="true">
+   <svg viewBox="0 0 420 190">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63b6"/><stop offset="1" stop-color="#21468f"/></linearGradient></defs>
+    <rect width="420" height="190" fill="url(#sky)"/>
+    <circle cx="350" cy="46" r="24" fill="#f3c766"/><circle cx="350" cy="46" r="34" fill="#f3c766" opacity=".18"/>
+    <path d="M0 120 Q60 108 120 118 T240 116 T420 112 V190 H0Z" fill="#1a3b7c"/>
+    <g class="boat">
+     <path d="M110 126 H250 L232 150 H130Z" fill="#7a4b2a"/><path d="M130 150 H232 L236 145 H126Z" fill="#5a3520"/>
+     <rect x="178" y="58" width="4" height="70" fill="#e9dcc4"/>
+     <path d="M182 60 L216 66 L182 74Z" fill="#cf3f2b"/><path d="M182 76 L212 81 L182 88Z" fill="#f3c766"/>
+     <path d="M182 90 L208 94 L182 100Z" fill="#2f7d4f"/><path d="M182 102 L204 106 L182 112Z" fill="#fff"/>
+     <path d="M178 60 L150 68 L178 76Z" fill="#3a63b6" stroke="#fff" stroke-width="1"/>
+    </g>
+    <g transform="translate(300 128)">
+     <path d="M-34 -16 Q0 -2 34 -16 V16 Q0 2 -34 16Z" fill="#cf3f2b"/>
+     <ellipse cx="-34" cy="0" rx="8" ry="18" fill="#f4ead6" stroke="#8a5a2b" stroke-width="2"/>
+     <ellipse cx="34" cy="0" rx="8" ry="18" fill="#f4ead6" stroke="#8a5a2b" stroke-width="2"/>
+     <path d="M-30 -14 L30 14 M-30 14 L30 -14" stroke="#f3c766" stroke-width="1.5"/>
+    </g>
+    <path d="M0 156 Q40 148 80 156 T160 156 T240 156 T320 156 T420 154 V190 H0Z" fill="#FBFAF6" opacity=".16"/>
+    <path d="M0 170 Q35 162 70 170 T140 170 T210 170 T280 170 T350 170 T420 168 V190 H0Z" fill="#FBFAF6" opacity=".28"/>
+   </svg>
+  </div>
+ </div>
+ <div class="wrap"><nav class="steps" id="steps" aria-label="학습 단계"></nav></div>
+</header>
+
+<main class="wrap">
+ <!-- 1단계 -->
+ <section class="step" id="s1">
+  <h2>1단계 · 국가유산의 의미 알아보기</h2>
+  <p class="lead">'국가유산'이 무엇인지, 어떤 종류가 있는지 알아보고 내 말로 정리해 봅시다.</p>
+  <div class="box">
+   <p class="big"><mark>국가유산</mark>은 조상들이 남겨 준 것 가운데 역사적·예술적 가치가 높아서, 우리 모두가 소중히 지키고 다음 세대에게 물려주기로 한 것입니다.</p>
+   <p>2024년 5월 17일부터 우리나라는 예전에 쓰던 '문화재'라는 말 대신 '국가유산'이라는 말을 쓰고 있습니다. 국가유산은 크게 세 가지로 나뉩니다.</p>
+   <div class="grid3">
+    <div class="kind"><h3>문화유산</h3><p>눈에 보이고 만질 수 있는 것<br>예) 숭례문, 고려청자, 강화 고인돌</p></div>
+    <div class="kind"><h3>자연유산</h3><p>소중한 동물·식물·땅의 모습<br>예) 진돗개, 한라산, 천연기념물 새</p></div>
+    <div class="kind"><h3>무형유산</h3><p>사람이 몸과 마음으로 이어 온 노래·춤·놀이·기술<br>예) 아리랑, 농악, 판소리</p></div>
+   </div>
+  </div>
+  <div class="box">
+   <h3>알맞게 나누어 보기</h3>
+   <p class="notice">각 국가유산이 어느 종류인지 골라 보세요.</p>
+   <div class="sort" id="quiz"></div>
+   <p id="quizScore" class="big"></p>
+  </div>
+  <div class="box tip">
+   <h3>함께 알아 두기</h3>
+   <p>나라가 정해서 지키는 유산은 <b>국가무형유산</b>처럼 '국가'가 붙고, 인천광역시가 정해서 지키는 유산은 <b>인천광역시 무형유산</b>이라고 부릅니다. 둘 다 우리 지역이 함께 지켜 가야 할 소중한 유산입니다.</p>
+  </div>
+  <div class="box">
+   <label class="q" for="f_mean">① 국가유산이란 무엇인지 내 말로 써 봅시다.</label>
+   <textarea id="f_mean" data-k="mean"></textarea>
+   <div class="starter">도움말: "국가유산은 ~ 해서 우리가 ~ 하는 것이다."</div>
+   <label class="q" for="f_why">② 노래나 음악은 왜 '무형유산'일까요?</label>
+   <textarea id="f_why" data-k="why"></textarea>
+   <div class="starter">도움말: 노래는 손으로 만질 수 있나요? 노래는 어떻게 오늘날까지 전해졌을까요?</div>
+  </div>
+  <div class="nav"><span></span><button class="btn main" data-go="2">2단계로 가기 →</button></div>
+ </section>
+
+ <!-- 2단계 -->
+ <section class="step" id="s2">
+  <h2>2단계 · 인천의 대표적인 음악 국가유산 찾아보기</h2>
+  <p class="lead">인천에서 전해지는 노래·소리·음악을 살펴보고, 내가 더 조사하고 싶은 유산 <b>한 가지</b>를 골라 봅시다.</p>
+  <div class="filters" id="filters"></div>
+  <div class="cards" id="cards"></div>
+  <p class="notice">※ 국가유산 지정 내용은 바뀔 수 있으니 국가유산포털(heritage.go.kr)과 인천광역시 누리집에서 꼭 다시 확인하세요.</p>
+  <div class="nav"><button class="btn" data-go="1">← 1단계</button><button class="btn main" data-go="3">3단계로 가기 →</button></div>
+ </section>
+
+ <!-- 3단계 -->
+ <section class="step" id="s3">
+  <h2>3단계 · 알게 된 점 조사하여 정리하기</h2>
+  <p class="lead">고른 유산을 책, 누리집, 영상으로 더 조사하고 아래 칸을 채워 봅시다.</p>
+  <div class="picked" id="pickedBox"></div>
+  <div class="box">
+   <label class="q" for="f_where">전해지는 곳 <small>(어느 지역에서 이어져 오나요?)</small></label>
+   <input type="text" id="f_where" data-k="where">
+   <label class="q" for="f_when">언제, 왜 부르거나 연주했나요?</label>
+   <textarea id="f_when" data-k="when"></textarea>
+   <div class="starter">도움말: "옛날 사람들은 ~ 할 때 ~ 을(를) 바라며 이 소리를 불렀다."</div>
+   <label class="q">어떤 소리나 악기가 쓰이나요? <small>(여러 개 고를 수 있어요)</small></label>
+   <div class="chips" data-multi="inst"></div>
+   <label class="q">영상으로 들어 보니 어떤 느낌인가요?</label>
+   <div class="chips" data-multi="feel"></div>
+   <textarea id="f_feelTxt" data-k="feelTxt" placeholder="들으면서 떠오른 장면이나 느낌을 써 보세요."></textarea>
+  </div>
+  <div class="box">
+   <label class="q" for="f_learn">새롭게 알게 된 점 <small>(2~3가지)</small></label>
+   <textarea id="f_learn" data-k="learn" placeholder="1. &#10;2. &#10;3. "></textarea>
+   <label class="q" for="f_keep">이 유산을 지키기 위해 내가 할 수 있는 일</label>
+   <textarea id="f_keep" data-k="keep"></textarea>
+   <div class="starter">도움말: 공연 보러 가기, 친구에게 알리기, 노래 배워 부르기 …</div>
+   <label class="q" for="f_more">더 알고 싶은 점</label>
+   <textarea id="f_more" data-k="more"></textarea>
+  </div>
+  <div class="box">
+   <label class="q">어떻게 조사했나요?</label>
+   <div class="chips" data-multi="how"></div>
+   <label class="q" for="f_src">참고한 자료 <small>(책 제목, 누리집 이름 등)</small></label>
+   <input type="text" id="f_src" data-k="src">
+  </div>
+  <div class="nav"><button class="btn" data-go="2">← 2단계</button><button class="btn main" data-go="4">보고서 만들기 →</button></div>
+ </section>
+
+ <!-- 4단계 보고서 -->
+ <section class="step" id="s4">
+  <div class="noprint">
+   <h2>조사 보고서 완성하기</h2>
+   <p class="lead">이름을 쓰고 보고서를 확인한 뒤 인쇄하거나 파일로 저장하세요. 종이에 직접 쓰려면 '빈 활동지'를 고르세요.</p>
+   <div class="box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+    <div><label class="q" for="f_grade">학년 반</label><input type="text" id="f_grade" data-k="grade" placeholder="4학년 2반"></div>
+    <div><label class="q" for="f_no">번호</label><input type="text" id="f_no" data-k="no"></div>
+    <div><label class="q" for="f_name">이름</label><input type="text" id="f_name" data-k="name"></div>
+   </div>
+   <div class="row" style="margin-bottom:18px">
+    <button class="btn main" id="bPrint">인쇄하기</button>
+    <button class="btn warm" id="bSave" hidden>파일로 저장</button>
+    <button class="btn" id="bCopy">글 복사</button>
+    <button class="btn" id="bBlank" aria-pressed="false">빈 활동지로 보기</button>
+    <button class="btn" id="bReset">처음부터 다시</button>
+   </div>
+  </div>
+  <div class="paper" id="report"></div>
+  <div class="nav noprint"><button class="btn" data-go="3">← 3단계로 돌아가 고치기</button></div>
+ </section>
+</main>
+
+<div class="dlg" id="dlg"><div><h3>처음부터 다시 할까요?</h3><p>지금까지 쓴 내용이 모두 지워집니다.</p><div class="row"><button class="btn" id="dNo">아니요</button><button class="btn main" id="dYes">네, 지울래요</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const STEPS=["국가유산의 의미","인천 음악 유산 찾기","조사하여 정리하기","보고서 완성하기"];
+const QUIZ=[["숭례문","문화유산"],["판소리","무형유산"],["진돗개","자연유산"],["농악","무형유산"],["고려청자","문화유산"],["아리랑","무형유산"]];
+const KINDS=["문화유산","자연유산","무형유산"];
+const H=[
+{n:"서해안 배연신굿 및 대동굿",lv:"국가무형유산",g:"바다의 소리",w:"인천(서해안 옹진·연평도 지방에서 전해 옴)",d:"배 주인이 배와 뱃사람들의 안전, 고기잡이가 잘되기를 빌며 지내던 굿과, 마을의 평안을 비는 마을굿입니다.",m:"노래와 춤, 장구·징 같은 악기 소리가 어우러집니다. 해마다 인천 소래포구 등에서 공개 행사가 열립니다."},
+{n:"황해도 평산 소놀음굿",lv:"국가무형유산",g:"굿과 놀이",w:"인천(황해도 평산 지방에서 전해 옴)",d:"풍년과 자손이 잘되기를 비는 굿의 한 부분입니다. 소 모양의 탈을 쓰고 놉니다.",m:"마부가 재미있는 말(재담)과 노래를 하면서 농사짓는 모습을 흉내 냅니다."},
+{n:"은율탈춤",lv:"국가무형유산",g:"굿과 놀이",w:"인천(황해도 은율 지방에서 전해 옴)",d:"탈을 쓰고 음악에 맞추어 춤추며 이야기를 펼치는 탈놀이입니다.",m:"장구·피리 같은 악기 반주에 맞추어 춤을 춥니다. 황해도에서 내려온 분들이 인천에서 이어 가고 있습니다."},
+{n:"인천 근해 갯가노래·뱃노래",lv:"인천광역시 무형유산",g:"바다의 소리",w:"인천 앞바다와 섬 지역",d:"인천 앞바다에서 고기를 잡고 배를 부리며 부르던 노래입니다.",m:"여럿이 함께 힘든 일을 할 때 노래로 박자와 힘을 맞추었습니다."},
+{n:"인천 근해 도서지방 상여소리",lv:"인천광역시 무형유산",g:"바다의 소리",w:"인천의 섬 지역",d:"섬 마을에서 돌아가신 분을 보내 드릴 때 부르던 소리입니다.",m:"앞소리꾼이 소리를 메기면 여러 사람이 받아 부르는 방식으로 부릅니다."},
+{n:"강화 용두레질소리",lv:"인천광역시 무형유산",g:"들과 일의 소리",w:"강화군",d:"'용두레'라는 농기구로 물을 퍼서 논에 대며 부르던 일노래입니다.",m:"힘든 물 푸기를 여럿이 함께 하며 노래로 흥과 박자를 맞추었습니다."},
+{n:"서곶 들노래",lv:"인천광역시 무형유산",g:"들과 일의 소리",w:"인천 서구",d:"서곶 지역 농민들이 모심기와 김매기를 할 때 부르던 농사 노래입니다.",m:"모찌기·모심기 소리는 꺾는 듯한 가락으로 부드럽게 부릅니다."},
+{n:"부평 두레놀이",lv:"인천광역시 무형유산",g:"풍물(농악)",w:"인천 부평구",d:"마을 사람들이 '두레'로 모여 함께 농사일을 하며 풍물을 치던 모습을 놀이로 보여 줍니다.",m:"경기 지역 웃다리 농악의 특징을 지니고 있으며, 인천부평풍물대축제와 함께 이어지고 있습니다."},
+{n:"갑비고차 농악",lv:"인천광역시 무형유산",g:"풍물(농악)",w:"강화군('갑비고차'는 강화의 옛 이름)",d:"꽹과리·징·장구·북 등을 치며 노는 판굿 형태의 농악입니다.",m:"농사일을 놀이로 재현하는 '농사굿 놀이'가 중심 내용입니다."},
+{n:"경기 12잡가",lv:"인천광역시 무형유산",g:"전문 음악",w:"인천",d:"소리꾼이 앉아서 부르는 경기 지역의 긴 노래 열두 곡입니다.",m:"장구 반주에 맞추어 맑고 깔끔한 목소리로 부릅니다."},
+{n:"휘모리잡가",lv:"인천광역시 무형유산",g:"전문 음악",w:"인천",d:"많은 말을 빠르게 몰아치듯 엮어 부르는 재미있는 노래입니다.",m:"익살스러운 이야기가 많아 듣는 사람을 웃게 합니다."},
+{n:"고법(북, 장구)",lv:"인천광역시 무형유산",g:"전문 음악",w:"인천",d:"판소리를 부를 때 북으로 반주하는 방법입니다.",m:"고수는 여러 장단을 치고 '얼쑤!' 같은 추임새로 흥을 돋웁니다. '일고수 이명창'이라는 말이 있을 만큼 고수가 중요합니다."},
+{n:"삼현육각",lv:"인천광역시 무형유산",g:"전문 음악",w:"인천",d:"피리·대금·해금·장구·북 등 여섯 악기로 이루어진 합주입니다.",m:"춤이나 행사, 탈놀이의 반주 음악으로 널리 쓰였습니다."},
+{n:"대금정악",lv:"인천광역시 무형유산",g:"전문 음악",w:"인천",d:"대금으로 연주하는 바르고 점잖은 음악(정악)입니다.",m:"느리고 은은한 대금 소리를 감상할 수 있습니다."},
+{n:"강화 외포리 곶창굿",lv:"인천광역시 무형유산",g:"굿과 놀이",w:"강화군 외포리",d:"바닷가 마을의 평안과 고기잡이가 잘되기를 비는 마을굿입니다.",m:"마을 사람들이 함께 모여 노래와 악기 소리로 바람을 빕니다."}];
+const GROUPS=["전체","국가무형유산","바다의 소리","들과 일의 소리","풍물(농악)","굿과 놀이","전문 음악"];
+const MULTI={inst:["목소리","장구","북","꽹과리","징","피리","대금","해금","태평소"],feel:["빠르다","느리다","흥겹다","힘차다","차분하다","슬프다","신비롭다"],how:["책","누리집","영상","공연 관람","어른께 여쭤보기"]};
+
+let S={step:1,done:{},quiz:{},pick:null,f:{},m:{inst:[],feel:[],how:[]},blank:false,filter:"전체"};
+try{const o=JSON.parse(localStorage.getItem("icMusicHeritage")||"null");if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem("icMusicHeritage",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)};
+
+function renderSteps(){
+ $("#steps").innerHTML=STEPS.map((t,i)=>`<button data-go="${i+1}" ${S.step===i+1?'aria-current="step"':''} class="${S.done[i+1]?'done':''}"><b>${i+1}단계</b><span>${t}</span></button>`).join("");
+ document.querySelectorAll("section.step").forEach((s,i)=>s.classList.toggle("on",i+1===S.step));
+}
+function go(n){S.done[S.step]=true;S.step=n;save();renderSteps();if(n===3)renderPicked();if(n===4)renderReport();window.scrollTo({top:0,behavior:"smooth"})}
+
+function renderQuiz(){
+ let right=0;
+ $("#quiz").innerHTML=QUIZ.map(([nm,ans],i)=>{const a=S.quiz[i];if(a===ans)right++;
+  return `<div class="item"><div class="nm">${nm}</div><div class="chips">${KINDS.map(k=>`<button class="chip ${a===k?(k===ans?'right':'wrong'):''}" data-q="${i}" data-k="${k}">${k}</button>`).join("")}</div><div class="fb">${a?(a===ans?'맞았어요!':'다시 생각해 보세요.'):''}</div></div>`}).join("");
+ $("#quizScore").textContent=Object.keys(S.quiz).length?`${QUIZ.length}개 중 ${right}개 맞혔어요.`:"";
+}
+
+function renderCards(){
+ $("#filters").innerHTML=GROUPS.map(g=>`<button class="chip" aria-pressed="${S.filter===g}" data-f="${g}">${g}</button>`).join("");
+ const list=H.map((h,i)=>({h,i})).filter(({h})=>S.filter==="전체"||h.g===S.filter||h.lv===S.filter);
+ $("#cards").innerHTML=list.map(({h,i})=>`<article class="hc ${S.pick===i?'pick':''}" id="hc${i}">
+  <div><span class="tag ${h.lv.startsWith('국가')?'n':'c'}">${h.lv}</span><span class="tag g">${h.g}</span></div>
+  <h3>${h.n}</h3><p>${h.d}</p>
+  <div class="more"><p>${h.m}</p><p><b>전해지는 곳:</b> ${h.w}</p></div>
+  <div class="row"><button class="btn" data-more="${i}">${'자세히'}</button><button class="btn ${S.pick===i?'main':''}" data-pick="${i}">${S.pick===i?'골랐어요 ✓':'이걸 조사할래요'}</button></div>
+ </article>`).join("");
+}
+
+const INC="https://www.incheon.go.kr/culture/";
+const PAGE08=["황해도 평산 소놀음굿","서해안 배연신굿 및 대동굿","고법(북, 장구)"];
+function links(h){const q=encodeURIComponent(h.n.replace(/\(.*?\)/g,"").replace("·"," ").trim());
+ const L=[
+  ["https://www.heritage.go.kr/","국가유산포털","'"+h.n+"'을(를) 검색해 보세요"],
+  [INC+(PAGE08.includes(h.n)?"CU030108":"CU030109"),"인천광역시 무형유산 소개","인천시 누리집 설명 보기"],
+  ["https://search.naver.com/search.naver?where=nexearch&query="+q,"더 많은 자료 찾기","네이버 검색 결과 보기"],
+  ["https://encykorea.aks.ac.kr/","한국민족문화대백과사전","'"+h.n+"'을(를) 검색해 보세요"]];
+ return `<div class="links"><h3>바로 가서 조사하기</h3><div class="lk">${L.map(([u,t,d])=>`<a href="${u}" target="_blank" rel="noopener">${t}<small>${esc(d)}</small></a>`).join("")}</div><div class="row"><button class="btn" data-copyname="1">유산 이름 복사하기</button><span class="notice" style="align-self:center">검색창에 붙여 넣으면 편해요.</span></div></div>`}
+function renderPicked(){
+ const h=H[S.pick];
+ $("#pickedBox").innerHTML=h?`<b>내가 조사할 유산:</b> ${h.n} <span class="tag ${h.lv.startsWith('국가')?'n':'c'}">${h.lv}</span><br><span class="notice">${h.d}</span>${links(h)}`:`아직 조사할 유산을 고르지 않았어요. <button class="btn" data-go="2">2단계에서 고르기</button>`;
+ if(h&&!S.f.where){S.f.where=h.w;$("#f_where").value=h.w;save()}
+}
+
+function renderMulti(){
+ document.querySelectorAll("[data-multi]").forEach(box=>{const k=box.dataset.multi;
+  box.innerHTML=MULTI[k].map(v=>`<button class="chip" aria-pressed="${S.m[k].includes(v)}" data-mk="${k}" data-mv="${v}">${v}</button>`).join("")});
+}
+
+const val=(k)=>S.blank?"":(S.f[k]||"");
+function rows(){
+ const h=H[S.pick]||{};const j=k=>S.blank?"":S.m[k].join(", ");
+ const feel=[j("feel"),val("feelTxt")].filter(Boolean).join(" / ");
+ return [["조사한 국가유산",S.blank?"":h.n?`${h.n} (${h.lv})`:""],["국가유산이란?",val("mean")],["전해지는 곳",val("where")],["언제, 왜 불렀나요?",val("when")],["쓰이는 소리·악기",j("inst")],["들어 본 느낌",feel],["새롭게 알게 된 점",val("learn")],["내가 할 수 있는 일",val("keep")],["더 알고 싶은 점",val("more")],["조사 방법·자료",S.blank?"":[S.m.how.join(", "),S.f.src].filter(Boolean).join(" / ")]];
+}
+function renderReport(){
+ const r=rows();
+ $("#report").innerHTML=`<h1>우리 지역 음악 국가유산 조사 보고서</h1>
+ <div class="who"><span>${esc(S.f.grade||"    학년    반")}</span><span>번호: ${esc(S.f.no||"")}</span><span>이름: ${esc(S.f.name||"")}</span></div>
+ <table>${r.map(([a,b])=>`<tr><th>${a}</th><td class="${S.blank?'blank':''}">${esc(b)}</td></tr>`).join("")}</table>
+ <p class="src">조사 지역: 인천광역시 · 지정 내용은 국가유산포털(heritage.go.kr)에서 확인할 수 있습니다.</p>`;
+ $("#bBlank").setAttribute("aria-pressed",S.blank);$("#bBlank").textContent=S.blank?"내가 쓴 내용 보기":"빈 활동지로 보기";
+}
+function reportText(){return `우리 지역 음악 국가유산 조사 보고서\n${S.f.grade||""} ${S.f.no||""}번 ${S.f.name||""}\n\n`+rows().map(([a,b])=>`[${a}]\n${b}`).join("\n\n")}
+
+/* 입력값 채우기 */
+document.querySelectorAll("[data-k]").forEach(el=>{el.value=S.f[el.dataset.k]||"";el.addEventListener("input",()=>{S.f[el.dataset.k]=el.value;save()})});
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.go)go(+t.dataset.go);
+ else if(t.dataset.q){S.quiz[t.dataset.q]=t.dataset.k;save();renderQuiz()}
+ else if(t.dataset.f){S.filter=t.dataset.f;save();renderCards()}
+ else if(t.dataset.more){const c=$("#hc"+t.dataset.more);c.classList.toggle("open");t.textContent=c.classList.contains("open")?"접기":"자세히"}
+ else if(t.dataset.pick){const i=+t.dataset.pick;if(S.pick!==i){S.pick=i;S.f.where=H[i].w;const w=$("#f_where");if(w)w.value=H[i].w}save();renderCards();toast(`'${H[i].n}'을(를) 골랐어요`)}
+ else if(t.dataset.mk){const a=S.m[t.dataset.mk],v=t.dataset.mv,x=a.indexOf(v);x<0?a.push(v):a.splice(x,1);save();renderMulti()}
+});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copyname]");if(!b||!H[S.pick])return;try{await navigator.clipboard.writeText(H[S.pick].n);toast("유산 이름을 복사했어요")}catch(err){toast("복사가 되지 않았어요. 직접 입력해 주세요")}});
+$("#bBlank").onclick=()=>{S.blank=!S.blank;save();renderReport()};
+$("#bPrint").onclick=()=>{try{window.print()}catch(err){}setTimeout(()=>toast("인쇄 창이 열리지 않으면 '파일로 저장' 후 열어서 인쇄하세요"),600)};
+$("#bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(reportText());toast("보고서 글을 복사했어요")}catch(err){toast("복사가 되지 않았어요")}};
+$("#bReset").onclick=()=>$("#dlg").classList.add("on");
+$("#dNo").onclick=()=>$("#dlg").classList.remove("on");
+$("#dYes").onclick=()=>{try{localStorage.removeItem("icMusicHeritage")}catch(err){}location.reload()};
+
+let dl=null;
+const fileHtml=()=>`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>음악 국가유산 조사 보고서</title><style>body{font-family:"Malgun Gothic",sans-serif;max-width:760px;margin:30px auto;color:#1d2433}h1{text-align:center;color:#21468f}.who{text-align:right;margin:10px 0 16px}table{width:100%;border-collapse:collapse}th{width:9em;background:#e8eefb;text-align:left;vertical-align:top}th,td{border:1px solid #c9cfdc;padding:10px}td{white-space:pre-wrap;height:${S.blank?'64px':'auto'}}.src{font-size:13px;color:#5b6476}</style></head><body>${$("#report").innerHTML}</body></html>`;
+const fname=()=>`음악국가유산_조사보고서_${S.f.name||"이름"}.html`;
+if(!window.claude){const b=$("#bSave");b.hidden=false;b.onclick=()=>{try{const u=URL.createObjectURL(new Blob([fileHtml()],{type:"text/html"}));const a=document.createElement("a");a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast("파일을 저장했어요")}catch(err){toast("저장하지 않았어요")}}}
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(err){}}
+setTimeout(async()=>{try{dl=window.claude&&await window.claude.use("downloads")}catch(err){dl=null}if(dl){const b=$("#bSave");b.hidden=false;b.onclick=async()=>{try{await dl.save({filename:`음악국가유산_조사보고서_${S.f.name||"이름"}.html`,data:fileHtml()});toast("파일을 저장했어요. 열어서 인쇄할 수 있어요")}catch(err){toast("저장하지 않았어요")}}}},0);
+
+renderSteps();renderQuiz();renderCards();renderMulti();if(S.step===3)renderPicked();if(S.step===4)renderReport();
+}
+</script>
+</body>
+</html>
